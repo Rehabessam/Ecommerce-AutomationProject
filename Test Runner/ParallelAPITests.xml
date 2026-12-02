@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="Parallel API Regression" parallel="tests" thread-count="3" verbose="1">
+    <test name="Authentication API">
+        <classes>
+            <class name="com.automationexercises.test.api.AuthenticationTestAPI" />
+        </classes>
+    </test>
+    <test name="Registration API">
+        <classes>
+            <class name="com.automationexercises.test.api.RegisterTestAPI" />
+        </classes>
+    </test>
+    <test name="Negative User Management API">
+        <classes>
+            <class name="com.automationexercises.test.api.UserManagementNegativeTestAPI" />
+        </classes>
+    </test>
+</suite>

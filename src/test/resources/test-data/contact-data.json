@@ -1,0 +1,8 @@
+{
+  "name": "Automation Contact Tester",
+  "email": "automation.contact.tester@example.com",
+  "subject": "Automation framework contact form test",
+  "message": "This message was submitted by the Selenium automation framework.",
+  "uploadPath": "src/test/resources/test-data/register-data.json",
+  "successMessage": "Success! Your details have been submitted successfully."
+}

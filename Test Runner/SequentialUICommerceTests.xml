@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+
+<suite name="Sequential UI State and Commerce Tests" verbose="1">
+    <test name="Account State and Shop Checkout Payment UI">
+        <classes>
+            <class name="com.automationexercises.test.ui.AccountSessionTest" />
+            <class name="com.automationexercises.test.ui.LoginTest" />
+            <class name="com.automationexercises.test.ui.RegisterTest" />
+            <class name="com.automationexercises.test.ui.AdditionalUITest">
+                <methods>
+                    <include name="removeLastProductFromCart" />
+                    <include name="addProductWithQuantityFour" />
+                </methods>
+            </class>
+            <class name="com.automationexercises.test.ui.CartTest" />
+            <class name="com.automationexercises.test.ui.CheckoutTest" />
+            <class name="com.automationexercises.test.ui.InvoiceTest" />
+            <class name="com.automationexercises.test.ui.PaymentTest" />
+            <class name="com.automationexercises.test.ui.PaymentValidationTest" />
+            <class name="com.automationexercises.test.ui.ProductsTest">
+                <methods>
+                    <include name="addProductToCartWithoutLogin" />
+                </methods>
+            </class>
+        </classes>
+    </test>
+</suite>

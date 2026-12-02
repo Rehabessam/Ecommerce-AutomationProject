@@ -1,0 +1,48 @@
+{
+  "name": "Automation_checkout",
+  "email": "automationcheckout_",
+  "titleMale": "Mr",
+  "titleFemale": "Mrs",
+  "password": "P@ssw0rd",
+  "day": "13",
+  "month": "November",
+  "year": "1996",
+  "firstName": "Automation_Firstname",
+  "lastName": "Automation_Lastname",
+  "companyName": "Automation_Company",
+  "address1": "Automation_Address1",
+  "address2": "Automation_Address2",
+  "country": "New Zealand",
+  "state": "Automation_State",
+  "city": "Automation_City",
+  "zipcode": "12345",
+  "mobileNumber": "11256118771",
+  "product1" :
+  {
+    "name": "Regular Fit Straight Jeans",
+    "price": "Rs. 1200",
+    "quantity": "1",
+    "total": "Rs. 1200"
+  },
+  "product2" :
+  {
+    "name": "Cotton Silk Hand Block Print Saree",
+    "price": "Rs. 3000",
+    "quantity": "1",
+    "total": "Rs. 3000"
+  },
+  "card":
+  {
+    "cardName" : "Automation Card",
+    "cardNumber" : "1234567890123456",
+    "cvc" : "717",
+    "exMonth" : "11",
+    "exYear" : "2031"
+  },
+  "messages" :
+  {
+    "cartAdded": "Your product has been added to cart.",
+    "paymentSuccess" : "ORDER PLACED!"
+  },
+  "invoiceName": "invoice.txt"
+}

@@ -1,0 +1,20 @@
+{
+  "product1" :
+  {
+    "name": "Regular Fit Straight Jeans",
+    "price": "Rs. 1200",
+    "quantity": "1",
+    "total": "Rs. 1200"
+  },
+  "searchedProduct" :
+  {
+    "name": "Cotton Silk Hand Block Print Saree",
+    "price": "Rs. 3000",
+    "quantity": "1",
+    "total": "Rs. 3000"
+  },
+  "messages" :
+  {
+    "cartAdded": "Your product has been added to cart."
+  }
+}

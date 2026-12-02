@@ -1,0 +1,19 @@
+{
+  "product" :
+  {
+    "name": "Regular Fit Straight Jeans",
+    "price": "Rs. 1200",
+    "quantity": "1",
+    "total": "Rs. 1200"
+  },
+  "review" :
+  {
+    "name": "Rehab Automation Tester",
+    "email": "RehabAutomationTester71@gmail.com",
+    "review": "Great product!"
+  },
+  "messages" :
+  {
+    "review": "Thank you for your review."
+  }
+}

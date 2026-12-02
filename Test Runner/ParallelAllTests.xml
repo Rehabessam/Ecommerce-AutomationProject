@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+
+<suite name="Full Regression With Safe Parallelism" verbose="1">
+    <suite-files>
+        <suite-file path="ParallelAPITests.xml" />
+        <suite-file path="ParallelUITests.xml" />
+    </suite-files>
+</suite>
