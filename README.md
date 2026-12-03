@@ -182,3 +182,7 @@ ChatGPT and OpenAI Codex were used to review the existing core test coverage and
 I evaluated the suggestions, selected the scenarios relevant to the application and project scope, and incorporated the appropriate cases into the test suite.
 
 The final test selection and implementation were reviewed and validated by me.
+
+## Allure Test Report
+
+The framework generates Allure reports to provide a clear overview of test execution results, test suites, execution trends, and environment details.
