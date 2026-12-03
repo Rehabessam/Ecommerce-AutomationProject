@@ -9,7 +9,7 @@ pipeline {
     environment {
         MAVEN_HOME = 'C:/Users/Rehab Elashri/AppData/Local/apache-maven-3.10.0'
         BROWSER = 'Edge'
-        EXECUTION_TYPE = 'LocalHeadless'
+        EXECUTION_TYPE = "${params.EXECUTION_TYPE}"
     }
 
     stages {
