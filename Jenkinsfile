@@ -39,10 +39,10 @@ pipeline {
 
         stage('Run Full Regression Tests') {
             steps {
-                echo 'Running Full Regression Suite using Edge Headless...'
+                echo 'Running Parallel Full Regression Suite using Edge...'
 
                 bat '''
-                    call "%MAVEN_HOME%/bin/mvn.cmd" "-DsuiteXmlFile=Test Runner/AllTests.xml" -DbrowserType=%BROWSER% -DexecutionType=%EXECUTION_TYPE% -DrecordTests=false test
+                    call "%MAVEN_HOME%/bin/mvn.cmd" "-DsuiteXmlFile=Test Runner/ParallelAllTests.xml" -DbrowserType=%BROWSER% -DexecutionType=%EXECUTION_TYPE% -DrecordTests=false test
                 '''
             }
         }
