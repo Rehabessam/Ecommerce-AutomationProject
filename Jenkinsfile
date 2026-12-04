@@ -42,7 +42,7 @@ pipeline {
                 echo 'Running Parallel Full Regression Suite using Edge...'
 
                 bat '''
-                    call "%MAVEN_HOME%/bin/mvn.cmd" "-DsuiteXmlFile=Test Runner/ParallelAllTests.xml" -DbrowserType=%BROWSER% -DexecutionType=%EXECUTION_TYPE% -DrecordTests=false test
+                    call "%MAVEN_HOME%/bin/mvn.cmd" "-DsuiteXmlFile=Test Runner/JenkinsTestSuite.xml" -DbrowserType=%BROWSER% -DexecutionType=%EXECUTION_TYPE% -DrecordTests=false test
                 '''
             }
         }
