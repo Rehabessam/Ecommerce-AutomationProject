@@ -37,12 +37,12 @@ pipeline {
             }
         }
 
-        stage('Run UI Tests') {
+        stage('Run Full Regression Tests') {
             steps {
-                echo 'Running Login Test Suite using Edge Headless...'
+                echo 'Running Full Regression Suite using Edge Headless...'
 
                 bat '''
-                    call "%MAVEN_HOME%/bin/mvn.cmd" "-DsuiteXmlFile=Test Runner/LoginTest.xml" -DbrowserType=%BROWSER% -DexecutionType=%EXECUTION_TYPE% -DrecordTests=false test
+                    call "%MAVEN_HOME%/bin/mvn.cmd" "-DsuiteXmlFile=Test Runner/AllTests.xml" -DbrowserType=%BROWSER% -DexecutionType=%EXECUTION_TYPE% -DrecordTests=false test
                 '''
             }
         }
@@ -53,13 +53,13 @@ pipeline {
             echo 'Archiving test reports and Allure results...'
 
             archiveArtifacts(
-                artifacts: 'test-output/allure-results/**, test-output/allure-report/**, test-output/target/surefire-reports/**',
+                artifacts: 'test-output/allure-results/**, test-output/full-report/**, test-output/reports/**, test-output/target/surefire-reports/**',
                 allowEmptyArchive: true
             )
         }
 
         success {
-            echo 'Automation Exercise tests completed successfully!'
+            echo 'Automation Exercise Full Regression Suite completed successfully!'
         }
 
         failure {
