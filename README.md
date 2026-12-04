@@ -1,4 +1,3 @@
-
 # Selenium Automation Framework
 
 A Java 25, Maven-based test automation framework for the [Automation Exercise](https://www.automationexercise.com/) website.
@@ -20,12 +19,14 @@ src/main/java/com/automationexercises/
 
 src/test/java/com/automationexercises/test/
 ├── ui/            UI test suites
-└── api/            API tests
+└── api/           API tests
 
 src/test/resources/
 └── test-data/     JSON test data
 
 Test Runner/       TestNG suite XML files selected by Maven properties or profiles
+
+Jenkinsfile        Jenkins CI pipeline definition
 ```
 
 ## Configuration
@@ -96,6 +97,7 @@ Available suite files:
 - `CartTest.xml`
 - `CheckoutTest.xml`
 - `InvoiceTest.xml`
+- `JenkinsTestSuite.xml`
 - `LoginTest.xml`
 - `ParallelAPITests.xml`
 - `ParallelAllTests.xml`
@@ -148,6 +150,57 @@ mvn test "-DsuiteXmlFile=Test Runner/ParallelAllTests.xml"
 
 The fully sequential `AllTests.xml` remains available as the reference regression run.
 
+## Jenkins CI Pipeline
+
+The project is integrated with Jenkins to automate selected UI and API test execution through a CI pipeline.
+
+### Pipeline Configuration
+
+| Component | Configuration |
+|---|---|
+| CI Server | Jenkins |
+| Source Control | GitHub |
+| Repository | `Rehabessam/Ecommerce-AutomationProject` |
+| Build Tool | Maven 3.10.0 |
+| Java Version | Java 25 |
+| Browser | Microsoft Edge |
+| Execution Mode | LocalHeadless |
+| Test Framework | TestNG |
+| Test Suite | `Test Runner/JenkinsTestSuite.xml` |
+| Reporting | Allure |
+
+### Pipeline Workflow
+
+1. Check out the latest source code from GitHub.
+2. Verify the Java, Maven, and Git environment.
+3. Execute the selected TestNG suite using Maven.
+4. Generate test execution reports.
+5. Archive generated reports and build artifacts.
+
+### Selected Jenkins Test Coverage
+
+The dedicated `JenkinsTestSuite.xml` executes 10 selected test cases:
+
+| Test Group | Test Cases |
+|---|---:|
+| Login UI Tests | 3 |
+| Registration UI Tests | 2 |
+| Authentication API Tests | 2 |
+| User Management API Tests | 2 |
+| Registration API Tests | 1 |
+| **Total** | **10** |
+
+### Verified Jenkins Execution
+
+The verified Jenkins execution completed successfully:
+
+- **Build Status:** Success
+- **Total Test Cases:** 10
+- **Passed:** 10
+- **Failed:** 0
+
+The dedicated Jenkins suite keeps CI test selection separate from the full regression and parallel test suites.
+
 ## Execution and Reporting Notes
 
 - UI suites marked with `@UITest` are eligible for screenshots and screen recording.
@@ -186,3 +239,5 @@ The final test selection and implementation were reviewed and validated by me.
 ## Allure Test Report
 
 The framework generates Allure reports to provide a clear overview of test execution results, test suites, execution trends, and environment details.
+
+The report helps analyze test execution, identify failures, and review test results.
