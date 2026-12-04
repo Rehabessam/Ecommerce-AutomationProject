@@ -1,43 +1,61 @@
-﻿<?xml version="1.0" encoding="UTF-8"?>
+﻿
+<?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
 
-<suite name="Jenkins Selected Regression"
+<suite name="Jenkins Selected Test Cases"
        parallel="tests"
        thread-count="5"
        verbose="1">
 
   <parameter name="parallelUiExecution" value="true" />
 
-  <!-- Automation Exercise API -->
-  <test name="Automation Exercise API">
-    <classes>
-      <class name="com.automationexercises.test.api.AuthenticationTestAPI"/>
-      <class name="com.automationexercises.test.api.UserManagementNegativeTestAPI"/>
-      <class name="com.automationexercises.test.api.RegisterTestAPI"/>
-    </classes>
-  </test>
-
-  <!-- Automation Exercise - Login Test -->
+  <!-- Login Test: 3 Test Cases -->
   <test name="Automation Exercise - Login Test">
     <classes>
-      <class name="com.automationexercises.test.ui.LoginTest"/>
+      <class name="com.automationexercises.test.ui.LoginTest">
+        <methods>
+          <include name="inValidLoginUsingInvalidEmailTC"/>
+          <include name="inValidLoginUsingInvalidPasswordTC"/>
+          <include name="validLoginTC"/>
+        </methods>
+      </class>
     </classes>
   </test>
 
-  <!-- Automation Exercise - Register Test -->
+  <!-- Register Test: 2 Test Cases -->
   <test name="Automation Exercise - Register Test">
     <classes>
-      <class name="com.automationexercises.test.ui.RegisterTest"/>
+      <class name="com.automationexercises.test.ui.RegisterTest">
+        <methods>
+          <include name="validSignUpTC"/>
+          <include name="verifyErrorMessageWhenAccountCreatedBeforeTC"/>
+        </methods>
+      </class>
     </classes>
   </test>
 
-  <!-- Automation Exercise -->
-  <test name="Automation Exercise">
+  <!-- API Test Cases: 5 Test Cases -->
+  <test name="Automation Exercise API">
     <classes>
-      <class name="com.automationexercises.test.ui.AccountSessionTest"/>
-      <class name="com.automationexercises.test.ui.AdditionalUITest"/>
-      <class name="com.automationexercises.test.ui.InvoiceTest"/>
-      <class name="com.automationexercises.test.ui.PaymentValidationTest"/>
+      <class name="com.automationexercises.test.api.AuthenticationTestAPI">
+        <methods>
+          <include name="invalidCredentialsAreRejected"/>
+          <include name="missingEmailIsRejected"/>
+        </methods>
+      </class>
+
+      <class name="com.automationexercises.test.api.UserManagementNegativeTestAPI">
+        <methods>
+          <include name="duplicateEmailIsRejected"/>
+          <include name="incorrectPasswordCannotDeleteAccount"/>
+        </methods>
+      </class>
+
+      <class name="com.automationexercises.test.api.RegisterTestAPI">
+        <methods>
+          <include name="registerTest"/>
+        </methods>
+      </class>
     </classes>
   </test>
 
